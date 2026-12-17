@@ -21,6 +21,10 @@ export class App {
   protected readonly menuOpen = signal(false);
   protected readonly openService = signal<string | null>(SERVICES[0].id);
 
+  protected readonly appointmentHref =
+    BUSINESS.bookingUrl ||
+    BUSINESS.smsHref + '?body=' + encodeURIComponent("Hi, I'd like to make an appointment.");
+
   protected readonly mapsLink =
     'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(BUSINESS.mapsQuery);
   protected readonly mapEmbed = inject(DomSanitizer).bypassSecurityTrustResourceUrl(

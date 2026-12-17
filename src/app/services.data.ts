@@ -149,6 +149,9 @@ export const BUSINESS = {
   addressLine1: '151 Middle Tpke',
   addressLine2: 'Manchester, CT 06040',
   mapsQuery: '151 Middle Tpke, Manchester, CT 06040',
+  // Online booking page (e.g. Google Calendar appointment schedule, Calendly).
+  // Leave empty to have "Make an Appointment" open a text message instead.
+  bookingUrl: '',
   // TODO: replace placeholders with real details
   email: 'info@example.com',
   hours: [

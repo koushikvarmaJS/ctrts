@@ -4,12 +4,20 @@
 <header class="header">
   <div class="container header__inner">
     <a class="brand" href="#top" (click)="$event.preventDefault(); goTo('top')">
-      <img src="logo.png" alt="CT Registration and Title Services" width="1881" height="838" />
+      <img src="logo-tight.png" alt="CT Registration and Title Services" width="1881" height="540" />
     </a>
 
     <div class="header__actions">
-      <a class="btn btn--primary btn--sm header__call" [href]="biz.phoneHref">
+      <a class="btn btn--outline btn--sm header__call" [href]="biz.phoneHref">
         <app-icon name="phone" /> <span>{{ biz.phone }}</span>
+      </a>
+      <a
+        class="btn btn--primary btn--sm header__appt"
+        [href]="appointmentHref"
+        [attr.target]="biz.bookingUrl ? '_blank' : null"
+        [attr.rel]="biz.bookingUrl ? 'noopener' : null"
+      >
+        <app-icon name="calendar" /> <span>Make an Appointment</span>
       </a>
       <button
         class="burger"
@@ -59,7 +67,11 @@
     <button type="button" (click)="goTo('visit')">Hours & location</button>
   </div>
 
-  <a class="btn btn--primary drawer__cta" [href]="biz.phoneHref">
+  <a class="btn btn--outline drawer__cta" [href]="appointmentHref"
+     [attr.target]="biz.bookingUrl ? '_blank' : null" [attr.rel]="biz.bookingUrl ? 'noopener' : null">
+    <app-icon name="calendar" /> Make an Appointment
+  </a>
+  <a class="btn btn--primary drawer__cta drawer__cta--call" [href]="biz.phoneHref">
     <app-icon name="phone" /> Call {{ biz.phone }}
   </a>
 </nav>
@@ -76,22 +88,11 @@
           Registrations, title transfers, plates, and insurance handled by a local team that knows
           Connecticut paperwork inside and out.
         </p>
-        <div class="hero__ctas">
-          <a class="btn btn--light" [href]="biz.phoneHref"><app-icon name="phone" /> Call {{ biz.phone }}</a>
-          <a class="btn btn--outline-light" [href]="biz.smsHref"><app-icon name="message" /> Text us</a>
-        </div>
       </div>
 
-      <ul class="hero__highlights">
-        @for (s of services.slice(0, 5); track s.id) {
-          <li>
-            <button type="button" (click)="goToService(s.id)">
-              <span class="hero__hi-icon"><app-icon [name]="s.icon" /></span>
-              {{ s.name }}
-            </button>
-          </li>
-        }
-      </ul>
+      <div class="hero__art">
+        <img src="hero-car.svg" alt="" width="560" height="420" />
+      </div>
     </div>
   </section>
 
@@ -241,7 +242,7 @@
 <!-- ============ FOOTER ============ -->
 <footer class="footer">
   <div class="container footer__inner">
-    <img src="logo.png" alt="" class="footer__logo" width="1881" height="838" />
+    <img src="logo-tight.png" alt="" class="footer__logo" width="1881" height="540" />
     <p>&copy; {{ year }} {{ biz.name }}. All rights reserved.</p>
   </div>
 </footer>

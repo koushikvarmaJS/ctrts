@@ -38,6 +38,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
         @case ('bolt') { <path d="M13 2L4 14h7l-1 8 9-12h-7z" /> }
         @case ('shield') { <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /> }
         @case ('smile') { <circle cx="12" cy="12" r="9" /><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0" /><path d="M9 9.5h.01M15 9.5h.01" /> }
+        @case ('calendar') { <rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /><path d="M8.5 15l2 2 4-4" /> }
         @case ('mail') { <rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /> }
       }
     </svg>
